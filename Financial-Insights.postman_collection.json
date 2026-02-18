@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "Financial Insights Engine",
+    "_postman_id": "0a2b4c9b-8d62-4b1b-a9f9-1c3c2d0f4e2a",
+    "description": "Django REST API collection for the Financial Insights engine vertical slice.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Debt Projection",
+      "item": [
+        {
+          "name": "POST Debt Projection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "name": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"principal\": \"25000.00\",\n  \"interest_rate\": \"0.075\",\n  \"term_years\": 5,\n  \"extra_payment\": \"200.00\"\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/insights/debt-projection/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "insights",
+                "debt-projection"
+              ]
+            },
+            "description": "Deterministic amortization + acceleration results with AI summary (with compliance filtering and fallback)."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Default baseUrl if the user did not define it",
+          "if (!pm.collectionVariables.get('baseUrl')) {",
+          "  pm.collectionVariables.set('baseUrl', 'http://127.0.0.1:8000');",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ]
+}
